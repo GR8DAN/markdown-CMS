@@ -31,6 +31,8 @@
         $filename="..".$path."/".$filename;
     elseif($path==DIRECTORY_SEPARATOR)
         $filename="../".$filename;
+    /* Help determine canonical page */
+    $ext = pathinfo($request_url, PATHINFO_EXTENSION);
     /*
     ** Class to perform Markdown parsing.
     */
@@ -87,6 +89,12 @@
             echo "<title>".$title."</title>\n";
             //Set favicon
             echo "\t\t<link rel=\"icon\" href=\"{$MD_SETTINGS['FAVICON']}\"/>\n";
+            //Do we need to set the canonical URL
+            if(strtolower($ext)=="md") {
+                //Not interested in URLS ending with md
+                $canonical = rtrim(Md_RequestRoot(), "/").preg_replace("/.".$ext."$/", "", $request_url);
+                echo "\t\t<link rel=\"canonical\" href=\"{$canonical}\"/>\n";
+            }
         ?>
         <link rel="stylesheet" href="/md/css/normalize.css">
         <link rel="stylesheet" href="/md/css/md.css">
