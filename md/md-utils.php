@@ -17,13 +17,13 @@
     }
 
     /**
-     * Function to return bowser request
+     * Function to return browser request
      */
     function Md_BrowserRequest() {
         $requestUrl = (isset($_SERVER['REQUEST_URI'])) ? $_SERVER['REQUEST_URI'] : '';
         /* see if any url parameters have been added*/
-        /* e.g. Facebooks fbclid, delete them */
-        if ($_GET)
+        /* e.g. Facebooks fbclid, bot queries, etc., delete them */
+        if(str_contains($requestUrl, '?'))
             $requestUrl=strtok($requestUrl, '?');
         /* deal with trailing slash
         ** e.g. http://example.com/dir/ = http://example.com/dir/index
